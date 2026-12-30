@@ -1,0 +1,6 @@
+{
+  "name": "StepBeat",
+  "description": "Playable 2.5D pixel-art rhythm runner where you search any YouTube song, pick difficulty, and let the AI beat bot chart tap and hold notes across constantly shifting worlds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: "Silkscreen", "Noto Sans Thai", sans-serif;
+  --font-sans: "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    background-color: #161224;
+    color: #f8fafc;
+    font-family: "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+}
+
+.font-pixel {
+  font-family: "Silkscreen", "Noto Sans Thai", sans-serif;
+}
+
+.pixel-outline-sm {
+  text-shadow:
+    -1px -1px 0 #141020,
+     1px -1px 0 #141020,
+    -1px  1px 0 #141020,
+     1px  1px 0 #141020,
+     0px  2px 0 #141020;
+}
+
+.pixel-outline {
+  text-shadow:
+    -2px -2px 0 #141020,
+     2px -2px 0 #141020,
+    -2px  2px 0 #141020,
+     2px  2px 0 #141020,
+     0px -2px 0 #141020,
+     0px  2px 0 #141020,
+    -2px  0px 0 #141020,
+     2px  0px 0 #141020,
+     0px  4px 0 #141020;
+}
+
+.pixel-box {
+  box-shadow:
+    inset 0 0 0 2px #f1f5f9,
+    0 0 0 3px #141020,
+    0 6px 0 3px rgba(10, 7, 18, 0.55);
+}
+
+.pixel-box-subtle {
+  box-shadow:
+    0 0 0 2px #141020,
+    0 4px 0 2px rgba(10, 7, 18, 0.45);
+}
+
+.pixel-btn {
+  box-shadow:
+    inset 0 -3px 0 rgba(0, 0, 0, 0.28),
+    inset 0 2px 0 rgba(255, 255, 255, 0.3),
+    0 0 0 2px #141020,
+    0 4px 0 0 #141020;
+  transition: transform 90ms ease, filter 120ms ease;
+}
+
+.pixel-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+    inset 0 2px 0 rgba(255, 255, 255, 0.2),
+    0 0 0 2px #141020,
+    0 1px 0 0 #141020;
+}
+
+/* Custom sleek dark scrollbar for song search list */
+.game-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.game-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 11, 26, 0.7);
+}
+.game-scroll::-webkit-scrollbar-thumb {
+  background: #4c3f70;
+  border: 2px solid #141020;
+}
+.game-scroll::-webkit-scrollbar-thumb:hover {
+  background: #6b5a9c;
+}
+
+@keyframes droneOrbit {
+  0% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(-16px, -10px, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(-24px, 3px, 0) rotate(0deg);
+  }
+  75% {
+    transform: translate3d(-10px, 11px, 0) rotate(2deg);
+  }
+  100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+}
+
+@keyframes rotorFlicker {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.48;
+  }
+}
+
+@keyframes eqPulse {
+  0%, 100% {
+    transform: scaleY(0.45);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.drone-orbit {
+  animation: droneOrbit 5.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.rotor-flicker {
+  animation: rotorFlicker 0.09s steps(2) infinite;
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eqPulse 0.65s ease-in-out infinite;
+}
+
