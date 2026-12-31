@@ -530,7 +530,13 @@ export default function GameCanvas({
           c.height = targetH;
         }
 
-        const ctx = c.getContext('2d', { alpha: false, desynchronized: true }) || c.getContext('2d');
+        let ctx: CanvasRenderingContext2D | null = null;
+        try {
+          ctx = c.getContext('2d', { alpha: false, desynchronized: true });
+        } catch {
+          ctx = null;
+        }
+        if (!ctx) ctx = c.getContext('2d');
         if (ctx) {
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           ctx.imageSmoothingEnabled = false;
