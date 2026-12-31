@@ -9,8 +9,10 @@ import {
   type NoteSkinId,
 } from '../types/game';
 
+import cactusAssetUrl from '../assets/images/pixel_cactus_sprite_1798428071465.jpg';
+
 const OUTLINE = '#141020';
-const CACTUS_ASSET_URL = '/src/assets/images/pixel_cactus_sprite_1798428071465.jpg';
+const CACTUS_ASSET_URL = cactusAssetUrl;
 
 export interface Particle {
   x: number;
@@ -257,7 +259,6 @@ export class WorldRenderer {
     this.cactusLoadStarted = true;
 
     const img = new Image();
-    img.crossOrigin = 'anonymous';
     img.onload = () => {
       const size = 96;
       const base = document.createElement('canvas');

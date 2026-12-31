@@ -118,6 +118,10 @@ export default function HomeScreen({
 
     try {
       const res = await fetch(`/api/yt-search?q=${encodeURIComponent(q)}`);
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error('โฮสต์นี้ไม่รองรับเซิร์ฟเวอร์ค้นหา YouTube — กรุณาใช้แท็บ "เพลงในเกม" หรือ "อัปโหลดไฟล์" แทน');
+      }
       const data = await res.json();
       if (!res.ok) {
         throw new Error(data.error || 'ค้นหาเพลงไม่สำเร็จ');
